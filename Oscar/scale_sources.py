@@ -1,4 +1,4 @@
-"""Source the numbers for the realistic scaling ladder in report/06-Scaling.ipynb, section 6.
+"""Source the numbers for the realistic scaling ladder in report/05-Scaling.ipynb, section 6.
 
 Two questions the scaling argument needs answered with data, not guesses:
 

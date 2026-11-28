@@ -12,7 +12,7 @@ Laid out after the unit's
 Group content is final by **Monday 30 November, 12:00** (48 hours before), so
 each of us can write the individual reflection.
 
-## The task, in one paragraph
+## The task
 
 Choose an application domain and apply **neural networks** in a way that would
 scale to a deployable data-science solution: (a) pick a scientific / analysis
@@ -41,36 +41,55 @@ correctness of the methods, and the robustness of the conclusions.
   including gated MLPs, the Huber loss, and within-year against pooled
   versions.
 
-Equity: _to be agreed_ (the brief asks for this).
-
-### Who wrote which part
+### Who wrote which part of the report
 
 `report/01-Report.pdf` is written as a single paper, so authorship is recorded
-here rather than in the report. _To be confirmed by all three of us._
+here rather than in the report.
 
-| Part | Author |
+| Section | Author |
 |---|---|
-| Report 1 Introduction | Oscar Butler |
-| Report 2 Data | Oscar Butler |
-| Report 3.1–3.4 Methods: scoring, linear baseline, attention network, second encoder | Alex Robinson |
-| Report 3 Methods: the MLPs | Louis Mulryan _(to be written)_ |
-| Report 4 Results | Alex Robinson, Louis Mulryan _(to be written)_ |
-| Report 5 Computational cost and scaling | Oscar Butler (using Alex's Colab T4 timings) |
-| Report 6 Discussion and conclusion | Alex Robinson |
-| Supplement `02-Data`, `06-Scaling` | Oscar Butler |
-| Supplement `03-FinBERT-Models` | Alex Robinson's work |
-| Supplement `04-MLP` | Louis Mulryan's work |
-| Supplement `05-Results` | all three |
+| 1 Introduction | Oscar Butler |
+| 2 Data | Oscar Butler |
+| 3.1–3.4 Methods: scoring, linear baseline, attention network, second encoder | Alex Robinson |
+| 3 Methods: the MLPs | Louis Mulryan |
+| 4 Results | Alex Robinson, Louis Mulryan |
+| 5 Computational cost and scaling | Oscar Butler (using Alex's Colab T4 timings) |
+| 6 Discussion and conclusion | Alex Robinson |
 
-Code and annotations in the supplement were written with AI assistance; the
-report text was written by us (see the report's "Use of AI" section).
+### Whose work each supplement notebook shows
+
+| Notebook | Whose work | Working notebooks it draws on |
+|---|---|---|
+| `02-Data` | Oscar Butler | `Oscar/02-Merge-Kogan-EDGAR`, `03-Item7-Source`, `04-Volatility-Checking`, `extract_finbert.py`, `build_dataset.py` |
+| `03-FinBERT-Models` | Alex Robinson | `Alex/` notebooks 02–05b (ridge, attention, Yang encoder, fine-tuning) and `scoring.py` |
+| `04-MLP` | Louis Mulryan | `Louis/05-Neural-Models-Combined-v2` |
+| `05-Scaling` | Oscar Butler, with Alex Robinson's Colab T4 timings | `Oscar/05-Scaling`, `scale_sources.py`; `Alex/04-Second-encoder`, `05-Fine-tuning` timings |
+| `06-Results` | all three | the saved results of 03 and 04 |
 
 ## Domain and data
 
-_To be chosen._ Document the search for data as we go in
-[`data/README.md`](data/README.md): every candidate considered and why it was
-kept or rejected, since the brief rewards showing there is no more appropriate
-source.
+**Question:** does the text of a company's annual report (its 10-K) help
+predict how volatile its share price will be over the next 12 months, beyond
+what last year's volatility already tells us?
+
+* **Kogan et al. (2009) 10-K Corpus** — 30,465 10-K reports filed 1996–2006,
+  with Item 7 (Management's Discussion and Analysis) and, for each report, the
+  log volatility of the share price over the 12 months before and after
+  filing. The labels come from CRSP, which keeps companies after they are
+  delisted, so the data has no survivorship bias.
+* **EDGAR-CORPUS (Loukas et al., 2021)** — the full text of 10-Ks from 1993 to
+  2020. We take Item 1 (Business) and a second copy of Item 7 from it, joined
+  to Kogan on the company's SEC number (CIK) and filing year.
+* After the join and checks, **27,142 reports** remain (10.9% excluded,
+  mostly reports with no EDGAR-CORPUS match). Test years are 2001–2006, each
+  predicted from the years before it (`data/output/splits.csv`).
+* Each report's text is turned into vectors by two pretrained FinBERT models,
+  [ProsusAI/finbert](https://huggingface.co/ProsusAI/finbert) (Araci, 2019)
+  and [yiyanghkust/finbert-pretrain](https://huggingface.co/yiyanghkust/finbert-pretrain)
+  (Yang et al., 2020).
+
+Why this data and not others, and every join and check, is in
+`report/02-Data.ipynb` and section 2 of the report.
 
 ## Reading order
 
@@ -88,11 +107,12 @@ which the report cites as "(Supplement: *notebook*, §n)".
    in `Alex/`; this notebook redraws their saved results.
 4. `04-MLP.ipynb` (Louis) — the MLPs on word counts and FinBERT vectors,
    from `Louis/05-Neural-Models-Combined-v2.ipynb`.
-5. `05-Results.ipynb` — every model compared on the same test reports.
-6. `06-Scaling.ipynb` (Oscar, with Alex's Colab T4 timings) — FinBERT's speed
+5. `05-Scaling.ipynb` (Oscar, with Alex's Colab T4 timings) — FinBERT's speed
    on CPU, laptop GPU and T4, the full runs against the speed tests, and what
    1000× more data would take. Redraws from the saved timings in
    `data/output/scaling-*.csv`; set `MEASURE = True` to re-time.
+6. `06-Results.ipynb` (combined) — every model compared on the same test
+   reports.
 
 Each notebook downloads the data it needs (about 2.3 GB in all) from the
 repository's [`data-v1` release](https://github.com/Oscar339/dst-sprint2/releases/tag/data-v1)
@@ -114,25 +134,55 @@ pip install -r requirements.txt
 Neural networks use [PyTorch](https://pytorch.org/). It runs on CPU; it uses a
 GPU (CUDA, or Apple `mps`) automatically where the notebook supports it.
 
-Data is downloaded and built by the steps listed at the top of
-`report/02-Data.ipynb` into `data/raw/` and `data/processed/` (not committed).
-Any manual step is stated in the notebook where it happens.
+The data is not committed. The notebooks download the built files from the
+`data-v1` release and check each against its SHA-256. To rebuild them from the
+raw sources instead (a 14 GB stream of EDGAR-CORPUS, then about 11 hours of
+FinBERT on a GPU), follow the steps listed at the top of
+`report/02-Data.ipynb`. Any manual step is stated in the notebook where it
+happens.
 
 ## Evidence
 
 Each member's working, including dead ends, is in their own folder:
 
-* `Oscar/`
-* `Alex/`
-* `Louis/`
+* `Oscar/` — the data build, FinBERT extraction and scaling experiments.
+* `Alex/` — the scoring code, ridge, attention network, Yang encoder and
+  fine-tuning, including the Colab runs.
+* `Louis/` — the MLP experiments; `05-Neural-Models-Combined-v2` is the final
+  version.
 
 ## References
 
+The report's full list is in `report/references.bib`.
+
 ### Data
 
-_To be added once the dataset is chosen._
+* Kogan, S., Levin, D., Routledge, B. R., Sagi, J. S. and Smith, N. A. (2009).
+  Predicting Risk from Financial Reports with Regression. *NAACL-HLT 2009*.
+  Corpus: <https://www.cs.cmu.edu/~ark/10K/>.
+* Loukas, L., Fergadiotis, M., Androutsopoulos, I. and Malakasiotis, P. (2021).
+  EDGAR-CORPUS: Billions of Tokens Make The World Go Round. *Third Workshop on
+  Economics and Natural Language Processing*.
+  Data: <https://huggingface.co/datasets/eloukas/edgar-corpus>.
 
-### Papers
+### Models and methods
 
-_Add as we go, and link our results to those on analogous problems. Websites
-and other non-paper sources count too: cite them._
+* Araci, D. (2019). FinBERT: Financial Sentiment Analysis with Pre-trained
+  Language Models. <https://arxiv.org/abs/1908.10063>.
+* Yang, Y., Uy, M. C. S. and Huang, A. (2020). FinBERT: A Pretrained Language
+  Model for Financial Communications. <https://arxiv.org/abs/2006.08097>.
+* Devlin, J., Chang, M.-W., Lee, K. and Toutanova, K. (2019). BERT:
+  Pre-training of Deep Bidirectional Transformers for Language Understanding.
+  *NAACL-HLT 2019*.
+* Ilse, M., Tomczak, J. M. and Welling, M. (2018). Attention-based Deep
+  Multiple Instance Learning. *ICML 2018*.
+* Dean, J. and Ghemawat, S. (2004). MapReduce: Simplified Data Processing on
+  Large Clusters. *OSDI 2004*.
+
+### Analogous results
+
+* Kogan et al. (2009), above: the original text-to-volatility benchmark, which
+  we reproduce for 2006.
+* Xia, B., Rawte, V. D., Zaki, M. J. and Gupta, A. (2022). FETILDA: An
+  Effective Framework for Fin-tuned Embeddings for Long Financial Text
+  Documents. <https://arxiv.org/abs/2206.06952>.

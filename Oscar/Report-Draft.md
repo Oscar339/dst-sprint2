@@ -1,3 +1,5 @@
+> **Superseded.** An early draft; the report is `report/01-Report.tex` / `01-Report.pdf`. Kept as working evidence.
+
 Intro
 
 In this report we investigate whether the text extracted from a company's 10-K filing can be used to effectively predict the volatility of that company's share price, beyond what we could predict from last year's volatility alone.
