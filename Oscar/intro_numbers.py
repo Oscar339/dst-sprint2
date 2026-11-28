@@ -1,4 +1,4 @@
-"""Numbers quoted in report/01-Introduction.ipynb. Run from repo root: python Oscar/intro_numbers.py"""
+"""Numbers quoted in Oscar/01-Introduction.ipynb. Run from repo root: python Oscar/intro_numbers.py"""
 import re
 from datetime import datetime
 from pathlib import Path
