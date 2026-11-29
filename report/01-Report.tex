@@ -315,6 +315,58 @@ The fine-tuned model was 4.1\% better than the straight line in 2006, and the pa
 \placeholder{MLP (Louis; evidence in 04-MLP); fine-tuning (Alex; evidence in 03-FinBERT-Models \S5, Table~10)}
 
 \section{Results}\label{sec:results}
+\begin{table}[ht]
+  \centering
+  \small
+ \caption{Table of the change in MSE of every model against the straight line (negative is better), averaged over the six
+  test years 2001--2006. Networks are also averaged over five seeds. Seed SD is how much a network's change varies
+  between seeds on the paper window, in percentage points, averaged over the test years. Training cost is the time
+  to fit all 12 splits (six test years and both windows). This does not include reading the frozen FinBERT
+  vectors, since this was done once beforehand (Section~\ref{sec:scaling}). Sources: Supplement:
+  \textit{06-Results}, Tables 1--3 and 6.}\label{tab:results}
+  \begin{tabular}{@{}llrrrl@{}}
+    \toprule
+    Model & Text & Paper & Strict & Seed SD & Training cost \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{Baselines}} \\
+    Copy last year & -- & $+0.75$ & $-4.30$ & -- & none \\
+    No-text slope (within year) & -- & $-0.46$ & $-0.04$ & -- & seconds (CPU) \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{Two-step: the line first, then the text on its residual}} \\
+    Ridge & ProsusAI FinBERT & $-1.02$ & $-0.03$ & -- & under 5 min (CPU) \\
+    Ridge & Yang FinBERT, CLS & $-1.08$ & $+0.19$ & -- & 3 min (CPU) \\
+    Attention network, refit & ProsusAI FinBERT & $-1.22$ & $-0.52$ & 0.90 & 25 min (T4) \\
+    Attention network & Yang FinBERT, CLS & $-0.03$ & $+0.60$ & 1.21 & 15 min (T4) \\
+    Fine-tuned FinBERT\textsuperscript{b} & Yang FinBERT & $-1.51$ & -- & -- & 1.4 h (T4), one split \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{Within year, fitted jointly with last year's volatility}} \\
+    Ridge & ProsusAI FinBERT & $-3.82$ & $-2.25$ & -- & under 5 min (CPU) \\
+    Ridge & Yang FinBERT, CLS & $-4.54$ & $-2.62$ & -- & 3 min (CPU) \\
+    Attention network & ProsusAI FinBERT & $-3.87$ & $-1.86$ & 1.36 & 35 min (T4) \\
+    Attention network & Yang FinBERT, mean & $-5.09$ & $-2.57$ & 1.30 & 28 min (T4) \\
+    Attention network & Yang FinBERT, CLS & $-5.07$ & $-1.99$ & 1.53 & 29 min (T4) \\
+    MLP (Huber) & ProsusAI FinBERT & $-3.66$ & $-2.43$ & 0.35 & 29 min (CPU)\textsuperscript{a} \\
+    Gated MLP (Huber) & ProsusAI FinBERT & $-3.47$ & $-2.27$ & 0.37 & 29 min (CPU)\textsuperscript{a} \\
+    MLP & Word counts & $-0.13$ & $+0.22$ & 0.47 & 29 min (CPU)\textsuperscript{a} \\
+    Gated MLP (Huber) & Word counts & $-2.20$ & $-0.97$ & 0.77 & 29 min (CPU)\textsuperscript{a} \\
+    Fine-tuned FinBERT\textsuperscript{b} & Yang FinBERT & $-4.08$ & -- & -- & 2.2 h (T4), one split \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textit{Pooled: all training years together, so the model also predicts each year's level}} \\
+    Ridge & ProsusAI FinBERT & $-5.85$ & $-1.58$ & -- & under 4 min (CPU) \\
+    MLP (Huber) & ProsusAI FinBERT & $-6.98$ & $-2.75$ & 1.38 & 29 min (CPU)\textsuperscript{a} \\
+    Gated MLP (Huber) & ProsusAI FinBERT & $-6.54$ & $-2.83$ & 1.35 & 29 min (CPU)\textsuperscript{a} \\
+    MLP & Word counts & $-6.74$ & $-2.50$ & 1.99 & 29 min (CPU)\textsuperscript{a} \\
+    Gated MLP (Huber) & Word counts & $-8.04$ & $-5.28$ & 2.09 & 29 min (CPU)\textsuperscript{a} \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{\linewidth}{\footnotesize
+  \textsuperscript{a}\,All of the MLPs together, with their ridge baselines. 1,744\,s on 8 CPU threads for the
+  12 splits and five seeds. The time per model was not recorded.
+  \textsuperscript{b}\,Test year 2006, paper window, one seed only, so its numbers are not averages over six
+  years. The straight line's change for that year is what we are comparing against.}
+\end{table}
 \placeholder{Comparisons against the baseline (evidence in 06-Results \S1, Table~2 and Fig.~1)}
 
 \section{Computational cost and scaling}\label{sec:scaling}
