@@ -243,7 +243,7 @@ Sections:
 
 ## 7. `report/04-MLP.ipynb` (Louis's work)
 
-Source: **`Louis/05-Neural-Models-Combined-v2.ipynb` only.** It writes
+Source: **`Louis/08-Neural-Models-Combined-Alligned.ipynb` only.** It writes
 `data/output/louis-05-neural-models-aligned-results.csv`. Ignore Louis's other
 notebooks.
 
