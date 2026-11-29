@@ -80,7 +80,7 @@ We used about 27,000 10-K reports from 1996 to 2006. We started by building a ri
 
 It's worth noting here that even a negative result is informative. If we find that including the text of the 10-K filings does not improve prediction accuracy then this implies something potentially more interesting. It would suggest that the information in the report is already reflected in how the share price has moved, and so is already contained in last year's volatility. This is what one would expect in an efficient market, where the price of a stock should reflect all publicly available information \citep{fama1970}. This is a theme that we will return to throughout the report as the text improved on the baseline only slightly, even in our best models, which lowered the MSE by at most about 5\% on the paper window and 2.6\% on the strict window (Section~\ref{sec:data-input}).
 
-Section~\ref{sec:data} covers where our data came from, how we built and checked it, and how we split it into training and test years. Section~\ref{sec:methods} describes the models and how we scored them, and Section~\ref{sec:results} compares them. Section~\ref{sec:scaling} looks at the computational cost and how far the study could scale. Finally, Section~\ref{sec:conclusion} discusses what made the difference and the limitations of our work.
+Section~\ref{sec:data} covers where our data came from, how we built and checked it, and how we split it into training and test years. Section~\ref{sec:methods} describes the models and how we scored them, Section~\ref{sec:neural} the neural models, and Section~\ref{sec:results} compares them. Section~\ref{sec:scaling} looks at the computational cost and how far the study could scale. Finally, Section~\ref{sec:conclusion} discusses what made the difference and the limitations of our work.
 
 \section{Data}\label{sec:data}
 
@@ -310,7 +310,7 @@ All of the models so far keep the FinBERT vectors fixed, so the last thing we te
 
 The fine-tuned model was 4.1\% better than the straight line in 2006, with all of the gain coming from the spread. This beats the attention network ($-3.3\%$), but not the ridge regression model ($-4.9\%$ to $-5.3\%$). So fine-tuning is approximately as good as the ridge model but more expensive.
 
-\section{Neural Models for Volatility Prediction}
+\section{Neural Models for Volatility Prediction}\label{sec:neural}
 
 \subsection{Positioning with Respect to Ridge}
 
