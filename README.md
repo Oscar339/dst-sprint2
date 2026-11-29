@@ -41,6 +41,8 @@ correctness of the methods, and the robustness of the conclusions.
   including gated MLPs, the Huber loss, and within-year against pooled
   versions.
 
+Equity: equal, a third each.
+
 ### Who wrote which part of the report
 
 `report/01-Report.pdf` is written as a single paper, so authorship is recorded
@@ -50,11 +52,11 @@ here rather than in the report.
 |---|---|
 | 1 Introduction | Oscar Butler |
 | 2 Data | Oscar Butler |
-| 3.1–3.4 Methods: scoring, linear baseline, attention network, second encoder | Alex Robinson |
-| 3 Methods: the MLPs | Louis Mulryan |
-| 4 Results | Alex Robinson, Louis Mulryan |
-| 5 Computational cost and scaling | Oscar Butler (using Alex's Colab T4 timings) |
-| 6 Discussion and conclusion | Alex Robinson |
+| 3 Methods: scoring, linear baseline, attention network, second encoder, fine-tuning | Alex Robinson |
+| 4 Neural models for volatility prediction (the MLPs) | Louis Mulryan |
+| 5 Results | Alex Robinson, Louis Mulryan |
+| 6 Computational cost and scaling | Oscar Butler (using Alex's Colab T4 timings) |
+| 7 Discussion and conclusion | Alex Robinson |
 
 ### Whose work each supplement notebook shows
 
