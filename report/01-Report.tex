@@ -476,8 +476,7 @@ What did make a difference was how the text was fitted and how it was turned int
 
 \subsection{What this means financially}
 
-A 4 to 5\% fall in MSE sounds small, but volatility forecasts are used to guide very large amounts of capital. On the paper window, the typical error of the straight line is about 43\% of the true volatility, and our best model brings this down to about 42\% \supp{06-Results, \S6, Table~7}. Since the price of an at-the-money option moves roughly in proportion to volatility, this is also roughly the improvement in pricing for such an option.  
-\placeholder{check this rough option-pricing claim and decide whether to keep it}
+A 4 to 5\% fall in MSE sounds small, but volatility forecasts are used to guide very large amounts of capital. On the paper window, the typical error of the straight line is about 43\% of the true volatility, and our best model brings this down to about 42\% \supp{06-Results, \S6, Table~7}. Since the price of an at-the-money option moves roughly in proportion to volatility \citep{brenner1988}, this would also be roughly the improvement in pricing such an option, although in practice traders price options from implied volatility rather than from a forecast like ours.
 
 It is just as important to know where the gain comes from. Most of it comes from ranking companies within each year, and little from predicting the level of the whole market's volatility. So, the text tells us which companies will be riskier than others in the same year, but not whether next year will be a volatile year. This makes it most useful for comparing companies, for example in portfolio construction or relative-value trading, rather than for timing the market. It also fits with what we would expect in an efficient market. Most of what can be predicted is already in last year's volatility, and the text only adds a little on top. We saw the same thing on \citeauthor{kogan2009}'s own data, where their best text model scores 0.1402 in 2006, almost exactly the same as the 0.1403 of the straight line with no text.
 
@@ -485,7 +484,7 @@ It is just as important to know where the gain comes from. Most of it comes from
 
 Our data covers 1996 to 2006, so it does not include the financial crisis, and we do not know whether the text would help more or less in a crisis. Item 1A (Risk Factors) only became mandatory in late 2005, so we could not use it, even though it is the section most directly about risk. We also left out 11\% of Kogan's reports, mostly those we could not match, and these are the hardest to predict. Our encoders were frozen in every model except the fine-tuned one, which was only run on one test year with one seed. Finally, many of the differences between models are smaller than the spread between seeds, so we cannot rank models that are within about a point of each other.
 
-There are three clear next steps. Firstly, we would extend the data past 2006. This would let us include Item 1A and the financial crisis. Secondly, we would fine-tune the encoder jointly on more test years and seeds \placeholder{update once 05b is done}. Finally, we would add other text, such as 8-K filings or earnings-call transcripts. This would give the models more to work with, and would also test our scaling estimates.
+There are three clear next steps. Firstly, we would extend the data past 2006. This would let us include Item 1A and the financial crisis. Secondly, we would fine-tune the encoder jointly on more test years and seeds. Finally, we would add other text, such as 8-K filings or earnings-call transcripts. This would give the models more to work with, and would also test our scaling estimates.
 
 \subsection{Does the text help?}
 
