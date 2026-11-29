@@ -77,9 +77,9 @@ With this in mind, predicting the next year's volatility for a company based on 
 
 We used about 27,000 10-K reports from 1996 to 2006. We started by building a ridge regression, the simplest model we can build that looks at the text. Then we built an attention network and a multilayer perceptron (MLP) in an attempt to beat this baseline. We also experimented with different encoders to determine the effect of the encoder's pre-training on text understanding.
 
-It's worth noting here that even a negative result is informative. If we find that including the text of the 10-K filings does not improve prediction accuracy then this implies something potentially more interesting. It would suggest that the information in the report is already reflected in how the share price has moved, and so is already contained in last year's volatility. This is what one would expect in an efficient market, where the price of a stock should reflect all publicly available information \citep{fama1970}. This is a theme that we will return to throughout the report as the text improved on the baseline only slightly, even in our best models. \placeholder{TODO: add numbers once models are trained}
+It's worth noting here that even a negative result is informative. If we find that including the text of the 10-K filings does not improve prediction accuracy then this implies something potentially more interesting. It would suggest that the information in the report is already reflected in how the share price has moved, and so is already contained in last year's volatility. This is what one would expect in an efficient market, where the price of a stock should reflect all publicly available information \citep{fama1970}. This is a theme that we will return to throughout the report as the text improved on the baseline only slightly, even in our best models, which lowered the MSE by at most about 5\% on the paper window and 2.6\% on the strict window (Section~\ref{sec:data-input}).
 
-\placeholder{Roadmap: one or two sentences on what each section covers}
+Section~\ref{sec:data} covers where our data came from, how we built and checked it, and how we split it into training and test years. Section~\ref{sec:methods} describes the models and how we scored them, and Section~\ref{sec:results} compares them. Section~\ref{sec:scaling} looks at the computational cost and how far the study could scale. Finally, Section~\ref{sec:conclusion} discusses what made the difference and the limitations of our work.
 
 \section{Data}\label{sec:data}
 
@@ -91,9 +91,6 @@ Our initial strategy was to take the text of the 10-K reports from EDGAR and com
 To combat this, we instead relied on Kogan's labels themselves. For each report the corpus gives the log volatility over the year before filing, which is our baseline input, and over the year after, which is our target. These labels were computed from CRSP (the Center for Research in Security Prices), the standard academic price database, which keeps a company's prices after it is delisted.
 
 We now move on to selecting what items to analyse from the reports themselves. Referring to Table~\ref{tab:items}, we chose to work with only Items 1 and 7. Whilst including the entire reports in our analysis is a potential area for further exploration (Section~\ref{sec:scaling}), we elected to work with just these as they showed the most promise and every extra section costs more time to extract the text.
-
-\placeholder{Note: item 1 defo already priced in, hence limited improvement}
-
 \begin{table}[ht]
   \centering
   \small
