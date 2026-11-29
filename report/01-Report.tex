@@ -306,6 +306,12 @@ After seeing the results of the attention network, we thought that the vectors t
 
 Yang's vectors beat ProsusAI's by about 0.7 to 1.2 percentage points on the paper window, and by up to 0.7 on the strict window. The ridge model improved to $-4.5\%$ and $-2.6\%$ on Yang's CLS vectors, and the attention network got $-5.1\%$ and $-2.6\%$ on Yang's token averages. So, the new encoder helped, although only modestly. When the text was fit after the straight line, the two encoders gave similar results, so the two-step fit hid this difference. Choosing the CLS or the token-average vector made little difference. For the attention network, they are level on the paper window, and the token average is slightly better on the strict window ($-2.6\%$ against $-2.0\%$) \supp{03-FinBERT-Models, \S4, Table~8}.
 
+\subsection{Fine-tuning}\label{sec:methods-finetune}
+
+All of the models so far keep the FinBERT vectors fixed, so the last thing we tested was whether letting the encoder learn from the target helps. We fine-tuned Yang et al.'s FinBERT \citep{yang2020}. Each report's Item 7 chunks went through the encoder, and the chunk vectors were then averaged. One linear layer on top of this predicted how far next year's volatility would be from the year's average, with its own weight on last year's volatility. The error was then passed back through all 109 million weights of the encoder. The encoder is given a much smaller learning rate than the layer for the whole run, so that training does not undo its pre-training, and the learning rate rises from zero over the first steps. The predictions are centred on the line's average for each year, so the level is same as the line's by design, and any gain must come from the spread. Each run is very expensive, so we only ran this on one test year (2006), the paper window, and one seed.
+
+The fine-tuned model was 4.1\% better than the straight line in 2006, and the paired bootstrap interval excluded zero. All of the gain is in the spread, so it comes from ranking the companies within the year. This beats the attention network ($-3.3\%$), but not the ridge on frozen Yang vectors ($-4.9\%$ to $-5.3\%$). However, their intervals overlap, and this is only one seed, so fine-tuning is approximately as good as the ridge model but more expensive.
+
 \placeholder{MLP (Louis; evidence in 04-MLP); fine-tuning (Alex; evidence in 03-FinBERT-Models \S5, Table~10)}
 
 \section{Results}\label{sec:results}
