@@ -62,7 +62,7 @@ here rather than in the report.
 |---|---|---|
 | `02-Data` | Oscar Butler | `Oscar/02-Merge-Kogan-EDGAR`, `03-Item7-Source`, `04-Volatility-Checking`, `extract_finbert.py`, `build_dataset.py` |
 | `03-FinBERT-Models` | Alex Robinson | `Alex/` notebooks 02–05b (ridge, attention, Yang encoder, fine-tuning) and `scoring.py` |
-| `04-MLP` | Louis Mulryan | `Louis/05-Neural-Models-Combined-v2` |
+| `04-MLP` | Louis Mulryan | `Louis/08-Neural-Models-Combined-Alligned` |
 | `05-Scaling` | Oscar Butler, with Alex Robinson's Colab T4 timings | `Oscar/05-Scaling`, `scale_sources.py`; `Alex/04-Second-encoder`, `05-Fine-tuning` timings |
 | `06-Results` | all three | the saved results of 03 and 04 |
 
@@ -106,7 +106,7 @@ which the report cites as "(Supplement: *notebook*, §n)".
    the attention network, the second encoder and fine-tuning. The GPU runs are
    in `Alex/`; this notebook redraws their saved results.
 4. `04-MLP.ipynb` (Louis) — the MLPs on word counts and FinBERT vectors,
-   from `Louis/05-Neural-Models-Combined-v2.ipynb`.
+   from `Louis/08-Neural-Models-Combined-Alligned.ipynb`.
 5. `05-Scaling.ipynb` (Oscar, with Alex's Colab T4 timings) — FinBERT's speed
    on CPU, laptop GPU and T4, the full runs against the speed tests, and what
    1000× more data would take. Redraws from the saved timings in
@@ -148,7 +148,7 @@ Each member's working, including dead ends, is in their own folder:
 * `Oscar/` — the data build, FinBERT extraction and scaling experiments.
 * `Alex/` — the scoring code, ridge, attention network, Yang encoder and
   fine-tuning, including the Colab runs.
-* `Louis/` — the MLP experiments; `05-Neural-Models-Combined-v2` is the final
+* `Louis/` — the MLP experiments; `08-Neural-Models-Combined-Alligned` is the final
   version.
 
 ## References
